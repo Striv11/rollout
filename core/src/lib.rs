@@ -4,5 +4,7 @@
 //! same code runs natively in tests and in the browser as WebAssembly.
 
 pub mod env;
+pub mod nn;
 pub mod qlearn;
 pub mod rng;
+pub mod snake;

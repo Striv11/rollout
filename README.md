@@ -17,7 +17,7 @@ Everything is built from scratch with zero dependencies: PRNG, environments, an 
  browser UI (web/)  <--- C ABI (ints, f64 buffers) --->  rollout-core (Rust, wasm32)
    canvas grid, curves, heatmap                          rng ─ env (GridWorld, Snake)
    controls, shortcuts                                    ├─ qlearn (tabular)
-                                                          ├─ nn (MLP, Adam)   [day 2]
+                                                          ├─ nn (MLP, Adam), snake env
                                                           ├─ dqn              [day 3]
                                                           └─ ppo              [day 4]
 ```
@@ -40,7 +40,7 @@ cargo test -p rollout-core                      # tests only
 
 ## Roadmap
 - [x] Day 1: RNG, GridWorld, tabular Q-learning, CI and Pages workflows
-- [ ] Day 2: MLP + Adam, Snake environment
+- [x] Day 2: MLP + Adam, Snake environment
 - [ ] Day 3: DQN
 - [ ] Day 4: PPO
 - [ ] Day 5: WASM API and first UI
