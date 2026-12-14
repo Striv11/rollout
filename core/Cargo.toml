@@ -1,0 +1,11 @@
+[package]
+name = "rollout-core"
+version = "0.1.0"
+edition = "2021"
+description = "Dependency-free reinforcement learning core: environments, Q-learning, DQN, PPO"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
