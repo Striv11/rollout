@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rollout: watch reinforcement learning agents learn</title>
+<style>
+  :root { color-scheme: light dark; --bg:#fafafa; --fg:#16181d; --muted:#5b6270; --accent:#4f46e5; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#12141a; --fg:#eceef3; --muted:#9aa2b1; --accent:#818cf8; } }
+  body { margin:0; min-height:100vh; display:grid; place-items:center; background:var(--bg); color:var(--fg);
+         font:16px/1.5 system-ui, sans-serif; }
+  main { max-width:34rem; padding:2rem; }
+  h1 { font-size:2rem; margin:0 0 .5rem; }
+  p { color:var(--muted); }
+  code { color:var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <h1>rollout</h1>
+  <p>An RL playground where agents learn Snake and gridworlds live in your browser, with reward curves and value heatmaps. Everything runs locally as WebAssembly.</p>
+  <p><strong>Status:</strong> day 1 of 7. The Rust core (environments and Q-learning) is built and tested; the interactive UI lands on day 5. See <code>PLAN.md</code>.</p>
+</main>
+</body>
+</html>
