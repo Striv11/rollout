@@ -1,0 +1,1 @@
+{"name": "rollout", "description": "RL playground: agents learn gridworlds and Snake live in the browser; Q-learning, DQN, PPO from scratch in Rust/WASM.", "language": "Rust", "arc_days": 7, "pages": true}
