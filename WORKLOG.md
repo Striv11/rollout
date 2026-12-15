@@ -15,3 +15,10 @@ Newest entries at the bottom. Each entry records what actually changed, what was
 - Added `snake`: seeded food placement, growth, wall/self collision, starvation limit, safe move into the vacating tail, reversal ignored, win on full board, and a 4-plane observation (head, body, food, tail).
 - Learned: clippy's dead-code lint is strict for test-only helpers, so those live in the test module.
 - Next: day 3, DQN with replay buffer, target network and epsilon schedule, solving a 6x6 gridworld. Note Snake is not behind the `Env` trait yet (discrete-state only); PPO/DQN will need a vector-observation trait.
+
+## 2026-12-16 (day 3)
+- Added `dqn`: ring-buffer `ReplayBuffer` with seeded uniform sampling, `Dqn` with online/target MLPs, Huber loss, periodic target sync, warmup and a linear epsilon schedule. States are one-hot encoded so it runs on the existing `Env` trait.
+- Tests cover buffer overwrite, seeded sampling, epsilon schedule, target sync timing, warmup, regression onto a terminal reward, determinism per seed, and solving a 6x6 walled gridworld (greedy return >= -12, optimum -10) in 600 episodes, well under the 2,000 budget.
+- Learned: debug-build training tests took 36 s; setting `[profile.test] opt-level = 3` brings the whole suite to ~3 s. Clippy now prefers `is_multiple_of`.
+- Only one seed is asserted for the solve test; broader seed sweeps would be a good robustness check later.
+- Next: day 4, PPO (categorical policy + value heads, GAE, clipped objective). Needs a vector-observation path since Snake is not behind `Env`.

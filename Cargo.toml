@@ -5,3 +5,7 @@ resolver = "2"
 [profile.release]
 opt-level = 3
 lto = true
+
+# Training tests run thousands of network updates; optimise them so the gate stays fast.
+[profile.test]
+opt-level = 3

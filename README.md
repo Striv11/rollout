@@ -18,7 +18,7 @@ Everything is built from scratch with zero dependencies: PRNG, environments, an 
    canvas grid, curves, heatmap                          rng ─ env (GridWorld, Snake)
    controls, shortcuts                                    ├─ qlearn (tabular)
                                                           ├─ nn (MLP, Adam), snake env
-                                                          ├─ dqn              [day 3]
+                                                          ├─ dqn (replay, target net)
                                                           └─ ppo              [day 4]
 ```
 Invariants: every run is a pure function of its seed; learners only talk to environments through the `Env` trait; the core has no dependencies and no I/O.
@@ -38,10 +38,12 @@ cargo test -p rollout-core                      # tests only
 - **SplitMix64 RNG:** tiny, fast, identical on every platform; not cryptographic (not needed).
 - **Time-limit truncation treated as terminal in Q-learning:** simple and fine for these tasks; noted as a known simplification.
 
+- **DQN with one-hot states and Huber loss:** keeps the gridworld DQN on the same `Env` trait and the hand-written MLP; per-sample backprop accumulated over a minibatch is slow but dependency-free. Tests build with `opt-level=3` to keep the gate fast.
+
 ## Roadmap
 - [x] Day 1: RNG, GridWorld, tabular Q-learning, CI and Pages workflows
 - [x] Day 2: MLP + Adam, Snake environment
-- [ ] Day 3: DQN
+- [x] Day 3: DQN
 - [ ] Day 4: PPO
 - [ ] Day 5: WASM API and first UI
 - [ ] Day 6: Polish, Playwright tests
